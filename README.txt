@@ -1,0 +1,9 @@
+MAXWELL FAMILY FINANCE 2027 / V2
+1. Create a Supabase project at https://supabase.com. In SQL Editor run setup.sql once.
+2. Enable email/password authentication and email confirmation. Host index.html on a private or public HTTPS static host (the data itself is protected by database policies). Set the Auth Site URL to that hosted URL.
+3. Open the hosted page, enter the project URL and publishable (or legacy anon) key. Never use the service-role or secret key. Register both accounts and confirm emails.
+4. In SQL Editor run the commented membership INSERT at the end of setup.sql after replacing both example emails. Use the same household UUID for both. Disable new signups if desired.
+5. Both users sign in on their own devices with the same project URL/key and their own email/password. Test by adding a small transaction on one device and checking the other. Delete test data afterwards.
+6. Import V1 JSON backup only into an empty household. Import replaces records; coordinate with your spouse. Export CSV/JSON regularly. Supabase managed backup availability depends on plan; automatic backup scheduling is not included in this package.
+Recurring entries: fill the transaction form, then save it as a monthly template without submitting the transaction. Post due entries manually through a selected date. Deterministic IDs prevent duplicate posting for the same template/date unless an entry was deleted. Budget warnings are in-app, not push/email alerts.
+Security: household membership is assigned by the project administrator; no public invitation mechanism. Both members have equal edit/delete access. No bank connections. Internet is required. Concurrent edits to the same record are last-write-wins; avoid simultaneous backup imports. This is a starter application, not an audited financial system. JavaScript syntax checked; live authentication, RLS and cross-device behaviour require deployment testing. No cloud project has been provisioned.
